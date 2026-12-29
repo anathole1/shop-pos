@@ -8,10 +8,10 @@ Stock, sales, invoices and daily reports for a shoe shop.
  
 ## First-time setup
 
-1. Install the packages (once):
+1. Install the packages (on backend and frontend):
 
    ```
-   npm run install:all
+   npm i or npm install 
    ```
 
 2. Open `backend/.env` (it is created from `backend/.env.example` the first time you run setup) and fill in your MySQL login:
