@@ -14,7 +14,7 @@ pool
   .query('SELECT COUNT(*) AS n FROM users')
   .then(() => {
     app.listen(config.port, () => {
-      console.log(`Shoes Shop API running on http://localhost:${config.port}`);
+      console.log(`Feza business API running on http://localhost:${config.port}`);
       console.log(`Daily report is sent at 23:59 (${config.timezone}). Email sending is ${emailEnabled ? 'ON' : 'OFF (SMTP_HOST is empty)'}.`);
     });
     startScheduler();

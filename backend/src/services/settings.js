@@ -1,7 +1,7 @@
 const { pool } = require('../db');
 
 const DEFAULTS = {
-  shop_name: 'Shoes Shop',
+  shop_name: 'Feza business',
   shop_address: '',
   shop_phone: '',
   shop_logo: '', // file name inside backend/uploads/shop, set by the logo upload

@@ -6,7 +6,7 @@ export const useAuth = () => useContext(AuthContext);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [settings, setSettings] = useState({ shop_name: 'Shoes Shop', currency: '$', decimals: '2', payment_methods: [] });
+  const [settings, setSettings] = useState({ shop_name: 'Feza business', currency: '$', decimals: '2', payment_methods: [] });
   const [loading, setLoading] = useState(Boolean(getToken()));
 
   const loadSettings = useCallback(() => api('/settings').then(setSettings).catch(() => {}), []);

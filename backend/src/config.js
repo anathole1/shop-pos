@@ -26,7 +26,7 @@ const config = {
     secure: env.SMTP_SECURE === 'true',
     user: env.SMTP_USER || '',
     pass: env.SMTP_PASS || '',
-    from: env.SMTP_FROM || 'Shoes Shop <no-reply@example.com>',
+    from: env.SMTP_FROM || 'Feza business <no-reply@example.com>',
   },
 };
 

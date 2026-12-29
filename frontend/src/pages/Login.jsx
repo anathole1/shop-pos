@@ -13,7 +13,7 @@ export default function Login() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   // The shop's own name and logo, if they have been set in Settings.
-  const [shop, setShop] = useState({ shop_name: 'Shoes Shop', shop_logo: '' });
+  const [shop, setShop] = useState({ shop_name: 'Feza business', shop_logo: '' });
   useEffect(() => { api('/auth/shop').then(setShop).catch(() => {}); }, []);
 
   async function submit(e) {
