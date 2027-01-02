@@ -612,3 +612,11 @@ tr.voided td { color: var(--muted); }
 @media (max-width: 640px) {
   .login-form h1 { font-size: 28px; }
 }
+
+/* Pop-up windows never grow taller than the screen: the middle scrolls, the buttons at the bottom stay in view */
+.modal-back { padding-top: 3vh; }
+.modal { max-height: calc(100vh - 6vh); max-height: calc(100dvh - 6vh); overflow-y: auto; padding-bottom: 0; }
+.modal-foot { position: sticky; bottom: 0; z-index: 1; background: #fff; margin-top: 14px; padding-bottom: 18px; }
+@media (max-width: 640px) {
+  .modal, .modal-wide { max-height: 94vh; max-height: 94dvh; }
+}
