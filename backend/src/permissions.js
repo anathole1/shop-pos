@@ -4,7 +4,7 @@ const PERMISSIONS = [
   { key: 'stock.view', label: 'View stock', description: 'See products and quantities in stock' },
   { key: 'stock.manage', label: 'Manage stock', description: 'Enter new stock, correct quantities, edit products, see cost prices' },
   { key: 'invoices.view', label: 'View all invoices', description: 'See and print every invoice, resend invoice emails' },
-  { key: 'invoices.void', label: 'Void invoices', description: 'Cancel an invoice and return its items to stock' },
+  { key: 'invoices.void', label: 'Cancel invoices', description: 'Cancel an invoice and return its items to stock' },
   { key: 'reports.view', label: 'View reports', description: 'See daily and period sales reports, including cost and profit' },
   { key: 'users.manage', label: 'Manage users', description: 'Create users, change their role, deactivate them' },
   { key: 'roles.manage', label: 'Manage roles', description: 'Create roles and choose their permissions' },

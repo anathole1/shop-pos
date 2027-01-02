@@ -35,7 +35,7 @@ export default function Invoices() {
         <label className="field">To <input type="date" value={filters.to} onChange={set('to')} /></label>
         <label className="field">Status
           <select value={filters.status} onChange={set('status')}>
-            <option value="">All</option><option value="PAID">Paid</option><option value="VOID">Voided</option>
+            <option value="">All</option><option value="PAID">Paid</option><option value="VOID">Canceled</option>
           </select>
         </label>
         <label className="field">Payment
@@ -64,7 +64,7 @@ export default function Invoices() {
                     <td className="num">{inv.item_count}</td>
                     <td className="num">{fmt(inv.total)}</td>
                     <td>{inv.payment_label}</td>
-                    <td><span className={`badge ${inv.status === 'PAID' ? 'badge-green' : 'badge-red'}`}>{inv.status === 'PAID' ? 'Paid' : 'Voided'}</span></td>
+                    <td><span className={`badge ${inv.status === 'PAID' ? 'badge-green' : 'badge-red'}`}>{inv.status === 'PAID' ? 'Paid' : 'Canceled'}</span></td>
                     <td className="small">{EMAIL_LABEL[inv.email_status]}</td>
                     <td className="num"><Link className="btn btn-small" to={`/invoices/${inv.id}`}>Open / print</Link></td>
                   </tr>

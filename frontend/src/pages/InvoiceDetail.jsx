@@ -39,11 +39,11 @@ export default function InvoiceDetail() {
   }
 
   async function voidInvoice() {
-    const reason = window.prompt('Why is this invoice being voided? The items will go back into stock.');
+    const reason = window.prompt('Why is this invoice being canceled? The items will go back into stock.');
     if (!reason || !reason.trim()) return;
     try {
       setInvoice(await api(`/invoices/${id}/void`, { method: 'POST', body: { reason } }));
-      setNotice('Invoice voided and items returned to stock.');
+      setNotice('Invoice canceled and items returned to stock.');
     } catch (err) {
       setNotice(err.message);
     }
@@ -61,7 +61,7 @@ export default function InvoiceDetail() {
           {can('invoices.view') && <Link className="btn" to="/invoices">All invoices</Link>}
           {can('sales.create') && <Link className="btn" to="/sell">New sale</Link>}
           <button className="btn" onClick={resend}>Send email again</button>
-          {can('invoices.void') && !isVoid && <button className="btn btn-danger" onClick={voidInvoice}>Void</button>}
+          {can('invoices.void') && !isVoid && <button className="btn btn-danger" onClick={voidInvoice}>Cancel invoice</button>}
           <button className="btn btn-primary" onClick={() => window.print()}>Print</button>
         </div>
       </div>
@@ -89,7 +89,7 @@ export default function InvoiceDetail() {
         </div>
         {isVoid && (
           <div className="alert alert-error">
-            VOIDED on {invoice.voided_at?.slice(0, 16)} by {invoice.voided_by_name}. Reason: {invoice.void_reason}
+            CANCELED on {invoice.voided_at?.slice(0, 16)} by {invoice.voided_by_name}. Reason: {invoice.void_reason}
           </div>
         )}
         <table>

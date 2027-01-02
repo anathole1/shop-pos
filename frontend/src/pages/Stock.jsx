@@ -6,7 +6,7 @@ import ProductImage from '../components/ProductImage.jsx';
 import { COMMON_SIZES, bySize, isShoeSize, sizeState } from '../stock.js';
 
 const PAGE_SIZE = 10;
-const TYPE_LABEL = { IN: 'Stock entered', SALE: 'Sold', ADJUST: 'Correction', VOID: 'Returned (voided invoice)' };
+const TYPE_LABEL = { IN: 'Stock entered', SALE: 'Sold', ADJUST: 'Correction', VOID: 'Returned (canceled invoice)' };
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
 function Modal({ title, wide, onClose, children }) {

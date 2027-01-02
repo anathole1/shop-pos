@@ -202,7 +202,7 @@ export default function Dashboard() {
                     <div className="row-main"><strong>{inv.invoice_number}</strong><span className="muted small">{inv.created_at.slice(0, 16)} • {inv.payment_label}</span></div>
                     <div className="row-side">
                       <strong>{fmt(inv.total)}</strong>
-                      <span className={`badge ${inv.status === 'PAID' ? 'badge-green' : 'badge-red'}`}>{inv.status === 'PAID' ? 'Completed' : 'Voided'}</span>
+                      <span className={`badge ${inv.status === 'PAID' ? 'badge-green' : 'badge-red'}`}>{inv.status === 'PAID' ? 'Completed' : 'Canceled'}</span>
                     </div>
                   </Link>
                 ))}

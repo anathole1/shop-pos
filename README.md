@@ -65,7 +65,7 @@ Things worth knowing:
 
 - **Prices are typed in at the moment of sale.** The "cost per pair" entered with stock is only used to calculate profit in reports; cashiers never see it.
 - **Stock can never go below zero.** A sale is refused if someone else just sold the last pair.
-- **Invoices are never deleted.** A wrong invoice is *voided*: it stays in the list marked as voided, its items go back into stock, and it no longer counts in reports.
+- **Invoices are never deleted.** A wrong invoice is *canceled*: it stays in the list marked as canceled, its items go back into stock, and it no longer counts in reports.
 - **Printing:** open an invoice (`/invoices/<id>`) and click Print.
 
 ## Email

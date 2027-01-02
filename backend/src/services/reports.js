@@ -250,7 +250,7 @@ function reportHtml(report, settings) {
       <tr><td style="padding:4px 16px 4px 0">Items sold</td><td>${s.items_sold}</td></tr>
       <tr><td style="padding:4px 16px 4px 0">Cost of items sold</td><td>${money(c, s.cost)}</td></tr>
       <tr><td style="padding:4px 16px 4px 0">Profit</td><td>${money(c, s.profit)}</td></tr>
-      ${s.voided_count ? `<tr><td style="padding:4px 16px 4px 0">Voided invoices</td><td>${s.voided_count}</td></tr>` : ''}
+      ${s.voided_count ? `<tr><td style="padding:4px 16px 4px 0">Canceled invoices</td><td>${s.voided_count}</td></tr>` : ''}
     </table>
     <table style="border-collapse:collapse;width:100%">
       <thead><tr style="background:#f3f4f6;text-align:left">

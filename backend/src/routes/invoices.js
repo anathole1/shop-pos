@@ -143,12 +143,12 @@ router.post('/:id/void', requirePermission('invoices.void'), async (req, res) =>
   const id = toId(req.params.id);
   const reason = cleanStr(req.body?.reason, 255);
   if (!id) throw new HttpError(404, 'Invoice not found');
-  if (!reason) throw new HttpError(400, 'Please write the reason for voiding this invoice');
+  if (!reason) throw new HttpError(400, 'Please write the reason for canceling this invoice');
 
   await withTransaction(async (conn) => {
     const [[invoice]] = await conn.query('SELECT status FROM invoices WHERE id = ? FOR UPDATE', [id]);
     if (!invoice) throw new HttpError(404, 'Invoice not found');
-    if (invoice.status === 'VOID') throw new HttpError(409, 'This invoice is already voided');
+    if (invoice.status === 'VOID') throw new HttpError(409, 'This invoice is already canceled');
     const [items] = await conn.query(
       'SELECT variant_id, SUM(quantity) AS quantity FROM invoice_items WHERE invoice_id = ? GROUP BY variant_id ORDER BY variant_id',
       [id]

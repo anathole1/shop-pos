@@ -4,7 +4,7 @@ import { useAuth } from '../auth.jsx';
 import Logo from '../components/Logo.jsx';
 
 export default function Login() {
-  const { login } = useAuth();
+  const { login, notice } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
@@ -42,6 +42,7 @@ export default function Login() {
           <div className="login-logo">{shop.shop_logo ? <img src={`/uploads/shop/${shop.shop_logo}`} alt={shop.shop_name} /> : <Logo size={72} />}</div>
           <h1>Welcome back!</h1>
           <p className="muted">Sign in to your account</p>
+          {notice && !error && <div className="alert alert-info">{notice}</div>}
           {error && <div className="alert alert-error">{error}</div>}
           <label className="field">Email
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoFocus required autoComplete="username" />

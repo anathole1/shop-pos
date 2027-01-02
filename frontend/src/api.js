@@ -9,6 +9,13 @@ export function setToken(token, remember = true) {
   if (token) (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, token);
 }
 
+// For security a sign-in ends after 5 minutes without any mouse, keyboard or touch activity.
+// The time of the last activity is kept in localStorage so that all open tabs share it.
+const ACTIVE_KEY = 'shoes_shop_last_active';
+export const IDLE_LIMIT_MS = 5 * 60 * 1000;
+export const touchActivity = () => localStorage.setItem(ACTIVE_KEY, String(Date.now()));
+export const isIdleTooLong = () => Date.now() - Number(localStorage.getItem(ACTIVE_KEY) || 0) > IDLE_LIMIT_MS;
+
 // Small wrapper around fetch: adds the sign-in token, sends/reads JSON and turns server errors into Error objects.
 export async function api(path, { method = 'GET', body } = {}) {
   const headers = {};

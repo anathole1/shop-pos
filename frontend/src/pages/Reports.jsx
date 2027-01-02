@@ -15,7 +15,7 @@ const REPORTS = [
 ];
 
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const MOVE_LABEL = { IN: 'Stock entered', SALE: 'Sold', ADJUST: 'Correction', VOID: 'Returned (voided invoice)' };
+const MOVE_LABEL = { IN: 'Stock entered', SALE: 'Sold', ADJUST: 'Correction', VOID: 'Returned (canceled invoice)' };
 const STATUS_LABEL = { ok: 'In stock', low: 'Low', out: 'Out of stock' };
 
 function Stat({ label, value, tone }) {
@@ -178,7 +178,7 @@ function Daily() {
             <Stat label="Pairs sold" value={s.items_sold} />
             <Stat label="Cost of pairs sold" value={fmt(s.cost)} />
             <Stat label="Profit" value={fmt(s.profit)} />
-            {s.voided_count > 0 && <Stat label="Voided invoices" value={s.voided_count} />}
+            {s.voided_count > 0 && <Stat label="Canceled invoices" value={s.voided_count} />}
           </div>
 
           <section className="card">
@@ -228,7 +228,7 @@ function Daily() {
                 <tbody>
                   {report.invoices.map((inv) => (
                     <tr key={inv.id} className={inv.status === 'VOID' ? 'voided' : ''}>
-                      <td><Link to={`/invoices/${inv.id}`}>{inv.invoice_number}</Link>{inv.status === 'VOID' && <span className="badge badge-red"> Voided</span>}</td>
+                      <td><Link to={`/invoices/${inv.id}`}>{inv.invoice_number}</Link>{inv.status === 'VOID' && <span className="badge badge-red"> Canceled</span>}</td>
                       <td>{inv.created_at.slice(11, 16)}</td>
                       <td>{inv.cashier_name}</td>
                       <td>{inv.customer_name || '-'}</td>
@@ -594,7 +594,7 @@ function StockMovement() {
             <Stat label="Pairs entered" value={signed(s.IN.pairs)} />
             <Stat label="Pairs sold" value={signed(s.SALE.pairs)} />
             <Stat label="Corrections" value={signed(s.ADJUST.pairs)} />
-            <Stat label="Returned (voided)" value={signed(s.VOID.pairs)} />
+            <Stat label="Returned (canceled)" value={signed(s.VOID.pairs)} />
             <Stat label="Net change" value={signed(s.IN.pairs + s.SALE.pairs + s.ADJUST.pairs + s.VOID.pairs)} />
           </div>
           {report.truncated && <div className="alert alert-info">Only the latest 2,000 changes are shown. Choose a shorter period to see the rest.</div>}
